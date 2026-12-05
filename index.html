@@ -3,28 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Приём обращений в "ТехноСервис"</title>
+<title>Приём обращений</title>
+
+<!-- Иконка вкладки: зелёный конверт -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232ea043'/%3E%3Cpath d='M22 33 L78 33 L78 67 L22 67 Z M22 33 L50 55 L78 33' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232ea043'/%3E%3Cpath d='M22 33 L78 33 L78 67 L22 67 Z M22 33 L50 55 L78 33' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+
 <style>
   :root {
-    --vk-blue: #2787f5;
-    --vk-blue-hover: #1e78e0;
-    --vk-bg: #edeef0;
-    --vk-card: #ffffff;
-    --vk-input-bg: #f0f2f5;
-    --vk-input-border: #e1e3e6;
-    --vk-text: #000000;
-    --vk-text-secondary: #6d7885;
-    --vk-placeholder: #818c99;
-    --vk-error: #e64646;
-    --vk-success: #4bb34b;
-    --vk-radius: 10px;
+    --primary: #2ea043;
+    --primary-hover: #238636;
+    --primary-light: rgba(46,160,67,0.12);
+    --bg: #eef3ee;
+    --card: #ffffff;
+    --input-bg: #f0f3f0;
+    --input-border: #e1e7e1;
+    --text: #1a1f1a;
+    --text-secondary: #6d786d;
+    --placeholder: #818c81;
+    --error: #d64545;
+    --success: #2ea043;
+    --radius: 10px;
   }
   * { box-sizing: border-box; }
   html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--vk-bg);
-    color: var(--vk-text);
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
                  "Helvetica Neue", Arial, sans-serif;
     font-size: 15px;
@@ -33,159 +38,139 @@
   }
   body { padding: 24px 12px 60px; }
 
-  .vk-card {
-    max-width: 640px;
-    margin: 0 auto;
-    background: var(--vk-card);
+  .card {
+    max-width: 640px; margin: 0 auto;
+    background: var(--card);
     border-radius: 12px;
     box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.06);
     overflow: hidden;
   }
-  .vk-card-header {
+  .card-header {
     padding: 18px 20px 14px;
-    border-bottom: 1px solid #e8eaee;
-    font-size: 17px;
-    font-weight: 600;
+    border-bottom: 1px solid #e8eee8;
+    font-size: 17px; font-weight: 600;
+    display: flex; align-items: center; gap: 10px;
   }
-  .vk-card-header .subtitle {
-    display: block;
-    margin-top: 4px;
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--vk-text-secondary);
+  .card-header .icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--primary);
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
   }
-  .vk-card-body { padding: 20px; }
+  .card-header .icon svg { width: 20px; height: 20px; }
+  .card-header .subtitle {
+    display: block; margin-top: 4px;
+    font-size: 13px; font-weight: 400;
+    color: var(--text-secondary);
+  }
+  .card-body { padding: 20px; }
 
   .field { margin-bottom: 16px; }
   .field:last-child { margin-bottom: 0; }
 
   .label {
-    display: block;
-    font-size: 13px;
-    color: var(--vk-text-secondary);
-    margin-bottom: 6px;
-    font-weight: 500;
+    display: block; font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 6px; font-weight: 500;
   }
-  .label .req { color: var(--vk-error); margin-left: 2px; }
+  .label .req { color: var(--error); margin-left: 2px; }
 
-  .input, .textarea, select.input {
+  .input, .textarea {
     width: 100%;
     padding: 10px 12px;
-    font-family: inherit;
-    font-size: 15px;
-    color: var(--vk-text);
-    background: var(--vk-input-bg);
-    border: 1.5px solid var(--vk-input-border);
-    border-radius: var(--vk-radius);
+    font-family: inherit; font-size: 15px; color: var(--text);
+    background: var(--input-bg);
+    border: 1.5px solid var(--input-border);
+    border-radius: var(--radius);
     outline: none;
-    transition: border-color .15s, background .15s;
+    transition: border-color .15s, background .15s, box-shadow .15s;
   }
-  .input::placeholder, .textarea::placeholder { color: var(--vk-placeholder); }
-  .input:hover, .textarea:hover { background: #eaecf0; }
+  .input::placeholder, .textarea::placeholder { color: var(--placeholder); }
+  .input:hover, .textarea:hover { background: #eaf0ea; }
   .input:focus, .textarea:focus {
     background: #fff;
-    border-color: var(--vk-blue);
-    box-shadow: 0 0 0 3px rgba(39,135,245,0.15);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
   }
-  .textarea {
-    resize: vertical;
-    min-height: 120px;
-    line-height: 1.5;
-  }
+  .textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
   .field.invalid .input,
   .field.invalid .textarea {
-    border-color: var(--vk-error);
+    border-color: var(--error);
     background: #fff6f6;
   }
   .field.invalid .input:focus,
   .field.invalid .textarea:focus {
-    box-shadow: 0 0 0 3px rgba(230,70,70,0.15);
+    box-shadow: 0 0 0 3px rgba(214,69,69,0.15);
   }
   .hint {
-    margin-top: 6px;
-    font-size: 12px;
-    color: var(--vk-error);
-    display: none;
+    margin-top: 6px; font-size: 12px;
+    color: var(--error); display: none;
   }
   .field.invalid .hint { display: block; }
-  .hint.neutral { color: var(--vk-text-secondary); }
 
-  /* Чекбокс согласия */
   .consent {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
+    display: flex; align-items: flex-start; gap: 10px;
     padding: 12px;
-    background: var(--vk-input-bg);
-    border-radius: var(--vk-radius);
-    font-size: 13px;
-    color: var(--vk-text-secondary);
+    background: var(--input-bg);
+    border-radius: var(--radius);
+    font-size: 13px; color: var(--text-secondary);
     line-height: 1.4;
   }
   .consent.invalid { background: #fff6f6; }
-  .consent input { margin: 2px 0 0 0; accent-color: var(--vk-blue); flex-shrink: 0; }
+  .consent input { margin: 2px 0 0 0; accent-color: var(--primary); flex-shrink: 0; }
 
-  /* Сообщение о результате */
   .result {
-    display: none;
-    margin: 0 20px 16px;
-    padding: 12px 14px;
-    border-radius: var(--vk-radius);
+    display: none; margin: 0 20px 16px;
+    padding: 12px 14px; border-radius: var(--radius);
     font-size: 14px;
   }
-  .result.success { display: block; background: #e8f8e8; color: #2d6b2d; }
+  .result.success { display: block; background: #e6f5e8; color: #23612d; }
   .result.error   { display: block; background: #ffe8e8; color: #a02828; }
 
-  /* Нижняя панель */
-  .vk-card-footer {
-    padding: 16px 20px;
-    background: #fafbfc;
-    border-top: 1px solid #e8eaee;
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
+  .card-footer {
+    padding: 16px 20px; background: #fafcfa;
+    border-top: 1px solid #e8eee8;
+    display: flex; justify-content: flex-end; gap: 10px;
   }
   .btn {
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 500;
-    padding: 9px 22px;
-    border-radius: 8px;
-    border: none;
+    font-family: inherit; font-size: 15px; font-weight: 500;
+    padding: 9px 22px; border-radius: 8px; border: none;
     cursor: pointer;
     transition: background .15s, opacity .15s;
   }
-  .btn-primary {
-    background: var(--vk-blue);
-    color: #fff;
-  }
-  .btn-primary:hover:not(:disabled) { background: var(--vk-blue-hover); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
   .btn-primary:disabled { opacity: 0.55; cursor: default; }
-  .btn-secondary {
-    background: transparent;
-    color: var(--vk-blue);
-  }
-  .btn-secondary:hover { background: rgba(39,135,245,0.08); }
+  .btn-secondary { background: transparent; color: var(--primary); }
+  .btn-secondary:hover { background: var(--primary-light); }
 
   @media (max-width: 480px) {
     body { padding: 12px 8px 40px; }
-    .vk-card-body { padding: 16px; }
-    .vk-card-footer { padding: 12px 16px; }
+    .card-body { padding: 16px; }
+    .card-footer { padding: 12px 16px; }
     .btn { flex: 1; }
   }
 </style>
 </head>
 <body>
 
-<div class="vk-card">
-  <div class="vk-card-header">
-    Новое обращение
-    <span class="subtitle">Поля, отмеченные <span style="color:#e64646">*</span>, обязательны</span>
+<div class="card">
+  <div class="card-header">
+    <span class="icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"
+           stroke-linejoin="round" stroke-linecap="round">
+        <rect x="3" y="5" width="18" height="14" rx="1"/>
+        <path d="M3 7l9 6 9-6"/>
+      </svg>
+    </span>
+    <div>
+      Новое обращение
+      <span class="subtitle">Поля, отмеченные <span style="color:#d64545">*</span>, обязательны</span>
+    </div>
   </div>
 
-  <div class="vk-card-body">
+  <div class="card-body">
 
-    <!-- ФИО -->
     <div class="field" id="fio-field">
       <label class="label" for="fio">ФИО заявителя<span class="req">*</span></label>
       <input class="input" type="text" id="fio"
@@ -193,7 +178,6 @@
       <div class="hint">Укажите ФИО</div>
     </div>
 
-    <!-- Телефон -->
     <div class="field" id="phone-field">
       <label class="label" for="phone">Телефон<span class="req">*</span></label>
       <input class="input" type="tel" id="phone"
@@ -201,7 +185,6 @@
       <div class="hint">Укажите телефон для связи</div>
     </div>
 
-    <!-- Email -->
     <div class="field" id="email-field">
       <label class="label" for="email">Электронная почта</label>
       <input class="input" type="email" id="email"
@@ -209,22 +192,19 @@
       <div class="hint">Некорректный адрес почты</div>
     </div>
 
-    <!-- ИНН -->
     <div class="field" id="inn-field">
       <label class="label" for="inn">ИНН<span class="req">*</span></label>
       <input class="input" type="text" id="inn"
              placeholder="10 или 12 цифр" inputmode="numeric" maxlength="12">
-      <div class="hint" id="inn-hint">Укажите корректный ИНН (10 или 12 цифр)</div>
+      <div class="hint">Укажите корректный ИНН (10 или 12 цифр)</div>
     </div>
 
-    <!-- Наименование организации -->
     <div class="field" id="organization-field">
       <label class="label" for="organization">Наименование организации</label>
       <input class="input" type="text" id="organization"
              placeholder="ООО «Ромашка» (необязательно)" maxlength="200">
     </div>
 
-    <!-- Тема -->
     <div class="field" id="topic-field">
       <label class="label" for="topic">Тема обращения<span class="req">*</span></label>
       <input class="input" type="text" id="topic"
@@ -232,7 +212,6 @@
       <div class="hint">Укажите тему обращения</div>
     </div>
 
-    <!-- Текст -->
     <div class="field" id="message-field">
       <label class="label" for="message">Текст обращения<span class="req">*</span></label>
       <textarea class="textarea" id="message"
@@ -240,7 +219,6 @@
       <div class="hint">Опишите суть обращения (не менее 10 символов)</div>
     </div>
 
-    <!-- Согласие -->
     <div class="field">
       <label class="consent" id="consent-field">
         <input type="checkbox" id="consent">
@@ -254,7 +232,7 @@
 
   <div id="result" class="result"></div>
 
-  <div class="vk-card-footer">
+  <div class="card-footer">
     <button type="button" class="btn btn-secondary" id="clearBtn">Очистить</button>
     <button type="button" class="btn btn-primary" id="submitBtn">Отправить</button>
   </div>
@@ -263,53 +241,45 @@
 <script>
 (function() {
   // ============================================================
-  //  КОНФИГУРАЦИЯ
+  //  КОНФИГУРАЦИЯ  (заполним на шаге интеграции)
   // ============================================================
-  // Пока URL пустой — тестовый режим (данные в консоль).
-  // При подключении 1С замените на URL вашего HTTP-сервиса.
-  const API_URL = '';
+  const API_URL = '';   // например: 'https://server/base/hs/obrasheniya/accept'
 
   // ============================================================
-  //  ПРОВЕРКА ИНН (контрольная сумма)
+  //  ПРОВЕРКА ИНН
   // ============================================================
   function isValidInn(inn) {
     if (!/^\d{10}$|^\d{12}$/.test(inn)) return false;
-    const digits = inn.split('').map(Number);
-
+    const d = inn.split('').map(Number);
     if (inn.length === 10) {
-      const k = [2, 4, 10, 3, 5, 9, 4, 6, 8];
-      let sum = 0;
-      for (let i = 0; i < 9; i++) sum += digits[i] * k[i];
-      return ((sum % 11) % 10) === digits[9];
+      const k = [2,4,10,3,5,9,4,6,8];
+      let s = 0;
+      for (let i = 0; i < 9; i++) s += d[i] * k[i];
+      return ((s % 11) % 10) === d[9];
     }
-
-    // 12 знаков
-    const k1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8];
+    const k1 = [7,2,4,10,3,5,9,4,6,8];
     let s1 = 0;
-    for (let i = 0; i < 10; i++) s1 += digits[i] * k1[i];
-    if (((s1 % 11) % 10) !== digits[10]) return false;
-
-    const k2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8];
+    for (let i = 0; i < 10; i++) s1 += d[i] * k1[i];
+    if (((s1 % 11) % 10) !== d[10]) return false;
+    const k2 = [3,7,2,4,10,3,5,9,4,6,8];
     let s2 = 0;
-    for (let i = 0; i < 11; i++) s2 += digits[i] * k2[i];
-    return ((s2 % 11) % 10) === digits[11];
+    for (let i = 0; i < 11; i++) s2 += d[i] * k2[i];
+    return ((s2 % 11) % 10) === d[11];
   }
 
   // ============================================================
   //  ВАЛИДАЦИЯ
   // ============================================================
-  function mark(fieldId, invalid) {
-    document.getElementById(fieldId).classList.toggle('invalid', invalid);
+  function mark(id, bad) {
+    document.getElementById(id).classList.toggle('invalid', bad);
   }
-
   function validate() {
     let ok = true;
-
     const fio = document.getElementById('fio').value.trim();
     mark('fio-field', !fio); if (!fio) ok = false;
 
     const phone = document.getElementById('phone').value.trim();
-    const phoneOk = phone.replace(/\D/g, '').length >= 6;
+    const phoneOk = phone.replace(/\D/g,'').length >= 6;
     mark('phone-field', !phoneOk); if (!phoneOk) ok = false;
 
     const email = document.getElementById('email').value.trim();
@@ -317,25 +287,25 @@
     mark('email-field', !emailOk); if (!emailOk) ok = false;
 
     const inn = document.getElementById('inn').value.trim();
-    mark('inn-field', !isValidInn(inn)); if (!isValidInn(inn)) ok = false;
+    const innOk = isValidInn(inn);
+    mark('inn-field', !innOk); if (!innOk) ok = false;
 
     const topic = document.getElementById('topic').value.trim();
     mark('topic-field', !topic); if (!topic) ok = false;
 
-    const message = document.getElementById('message').value.trim();
-    mark('message-field', message.length < 10); if (message.length < 10) ok = false;
+    const msg = document.getElementById('message').value.trim();
+    mark('message-field', msg.length < 10); if (msg.length < 10) ok = false;
 
-    const consent = document.getElementById('consent').checked;
-    document.getElementById('consent-field').classList.toggle('invalid', !consent);
-    document.getElementById('consent-hint').style.display =
-      consent ? 'none' : 'block';
-    if (!consent) ok = false;
+    const cons = document.getElementById('consent').checked;
+    document.getElementById('consent-field').classList.toggle('invalid', !cons);
+    document.getElementById('consent-hint').style.display = cons ? 'none' : 'block';
+    if (!cons) ok = false;
 
     return ok;
   }
 
   // ============================================================
-  //  СБОР ДАННЫХ (без priority — приоритет определит 1С)
+  //  СБОР ДАННЫХ
   // ============================================================
   function collectData() {
     return {
@@ -351,9 +321,6 @@
     };
   }
 
-  // ============================================================
-  //  СООБЩЕНИЯ
-  // ============================================================
   function showResult(text, type) {
     const el = document.getElementById('result');
     el.textContent = text;
@@ -362,43 +329,33 @@
   }
   function hideResult() {
     const el = document.getElementById('result');
-    el.className = 'result';
-    el.textContent = '';
+    el.className = 'result'; el.textContent = '';
   }
 
-  // ============================================================
-  //  ОТПРАВКА
-  // ============================================================
   async function submitForm() {
     hideResult();
     if (!validate()) {
       showResult('Пожалуйста, исправьте ошибки в форме.', 'error');
       return;
     }
-
     const data = collectData();
     const btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    btn.textContent = 'Отправка…';
-
+    btn.disabled = true; btn.textContent = 'Отправка…';
     try {
       if (!API_URL) {
         console.log('Данные обращения:', data);
         console.log(JSON.stringify(data, null, 2));
         await new Promise(r => setTimeout(r, 700));
-        showResult(
-          'Обращение зарегистрировано (тестовый режим). ' +
-          'Данные выведены в консоль браузера.',
-          'success'
-        );
+        showResult('Обращение зарегистрировано (тестовый режим). ' +
+                   'Данные выведены в консоль браузера.', 'success');
       } else {
         const resp = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data)
         });
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const result = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(result.message || ('HTTP ' + resp.status));
         showResult(result.message || 'Обращение успешно отправлено.', 'success');
         resetForm();
       }
@@ -406,35 +363,23 @@
       console.error(err);
       showResult('Не удалось отправить обращение: ' + err.message, 'error');
     } finally {
-      btn.disabled = false;
-      btn.textContent = 'Отправить';
+      btn.disabled = false; btn.textContent = 'Отправить';
     }
   }
 
-  // ============================================================
-  //  ОЧИСТКА
-  // ============================================================
   function resetForm() {
     ['fio','phone','email','inn','organization','topic','message']
       .forEach(id => document.getElementById(id).value = '');
     document.getElementById('consent').checked = false;
-    document.querySelectorAll('.invalid')
-      .forEach(el => el.classList.remove('invalid'));
+    document.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
     document.getElementById('consent-hint').style.display = 'none';
     hideResult();
   }
 
-  // ============================================================
-  //  СОБЫТИЯ
-  // ============================================================
-  document.getElementById('submitBtn')
-    .addEventListener('click', submitForm);
-  document.getElementById('clearBtn')
-    .addEventListener('click', () => {
-      if (confirm('Очистить поля формы?')) resetForm();
-    });
-
-  // В полях телефона и ИНН — только цифры и «+»
+  document.getElementById('submitBtn').addEventListener('click', submitForm);
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    if (confirm('Очистить поля формы?')) resetForm();
+  });
   document.getElementById('phone').addEventListener('input', e => {
     e.target.value = e.target.value.replace(/[^\d+()\-\s]/g, '');
   });
